@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meu Rendimento">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Meu Rendimento</title>
+<style>
+:root{color-scheme:dark;--bg:#090d14;--panel:#111925;--panel2:#172231;--line:#263447;--muted:#8fa0b5;--text:#f3f6fb;--green:#46d6a0;--red:#ff7d86;--gold:#e6bd72}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1b2b3d 0,transparent 42%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+.wrap{max-width:620px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:18px 2px 22px}.brand{font-size:18px;font-weight:750;letter-spacing:-.4px}.sub{color:var(--muted);font-size:12px;margin-top:4px}.mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#213b4a,#13251f);display:grid;place-items:center;color:var(--green);font-weight:900;border:1px solid #31504c}
+.card{background:linear-gradient(145deg,#152131,#101722);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:14px;box-shadow:0 12px 32px #0003}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:var(--muted);font-weight:700}.balance{font-size:36px;font-weight:780;letter-spacing:-1.5px;margin:10px 0 5px;font-variant-numeric:tabular-nums}.updated{font-size:12px;color:var(--muted)}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.stat{background:#0c131d;border:1px solid #243245;border-radius:15px;padding:13px}.stat span{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}.stat strong{font-size:19px;font-variant-numeric:tabular-nums}.green{color:var(--green)}.muted{color:var(--muted)}.section{font-size:16px;font-weight:750;margin:21px 2px 11px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:12px;color:var(--muted)}input,select{width:100%;background:#0a111a;border:1px solid #2b3a4e;border-radius:12px;padding:13px;color:var(--text);font-size:16px;outline:none}input:focus,select:focus{border-color:#4b927b}.btn{border:0;border-radius:13px;padding:14px 16px;font-weight:750;font-size:14px;background:var(--green);color:#07130f;width:100%;margin-top:12px}.btn.secondary{background:#1c2b3c;color:var(--text);border:1px solid #30445b}.btn.small{width:auto;margin:0;padding:9px 12px;font-size:12px}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}.table{width:100%;border-collapse:collapse;font-size:13px}.table th{text-align:left;color:var(--muted);font-weight:600;font-size:11px;padding:10px 4px;border-bottom:1px solid var(--line)}.table td{padding:13px 4px;border-bottom:1px solid #1e2a39;font-variant-numeric:tabular-nums}.table td:last-child,.table th:last-child{text-align:right}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#142b27;color:var(--green);font-size:10px}.zero{color:#8190a3}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px}.empty{color:var(--muted);font-size:13px;text-align:center;padding:24px 8px}.footer{text-align:center;color:#718198;font-size:10px;padding:18px 4px}.notice{border:1px solid #574b2e;background:#211c12;color:#e6d4a9;border-radius:13px;padding:12px;font-size:11px;line-height:1.5;margin-top:12px}.danger{color:var(--red)}@media(max-width:390px){.balance{font-size:31px}.card{padding:16px}.stats{gap:7px}.stat{padding:10px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div><div class="brand">Meu Rendimento</div><div class="sub">Seu Cofrinho Itaú, acompanhado de perto</div></div><div class="mark">MR</div></header>
+<section class="card">
+ <div class="eyebrow">Saldo registrado no Cofrinho</div>
+ <div class="balance" id="balance">R$ 0,00</div>
+ <div class="updated" id="updated">Nenhuma atualização registrada</div>
+ <div class="stats">
+  <div class="stat"><span>Rendimento do último dia útil</span><strong class="green" id="lastYield">R$ 0,00</strong></div>
+  <div class="stat"><span>Rendimento neste mês</span><strong id="monthYield">R$ 0,00</strong></div>
+ </div>
+</section>
+<div class="section">Registrar atualização</div>
+<section class="card">
+ <div class="formgrid">
+  <div class="field full"><label for="date">Data do saldo</label><input id="date" type="date"></div>
+  <div class="field full"><label for="amount">Saldo total do Cofrinho (R$)</label><input id="amount" inputmode="decimal" placeholder="Ex.: 12431,00"></div>
+  <div class="field"><label for="flowType">Movimentação</label><select id="flowType"><option value="none">Sem movimentação</option><option value="deposit">Depósito</option><option value="withdraw">Retirada</option></select></div>
+  <div class="field"><label for="flowAmount">Valor movimentado (R$)</label><input id="flowAmount" inputmode="decimal" placeholder="0,00"></div>
+ </div>
+ <button class="btn" id="save">Salvar saldo e calcular</button>
+ <div class="hint">Informe o saldo exibido no Itaú. Se houve depósito ou retirada desde a última atualização, informe também o valor para separar movimentação de rendimento. Para registrar cada dia útil, atualize o saldo diariamente.</div>
+</section>
+<div class="toolbar"><div class="section">Histórico diário</div><button class="btn secondary small" id="export">Exportar CSV</button></div>
+<section class="card" style="padding:10px 15px">
+ <table class="table"><thead><tr><th>Data</th><th>Saldo</th><th>Rendimento</th></tr></thead><tbody id="history"></tbody></table>
+ <div class="empty" id="empty">Seus registros aparecerão aqui.</div>
+</section>
+<section class="card">
+ <div class="eyebrow">Meta diária</div>
+ <div class="section" style="margin:8px 0">Quanto falta para R$ 10 por dia útil?</div>
+ <div class="balance" style="font-size:27px" id="goal">—</div>
+ <div class="hint">Estimativa baseada na média dos rendimentos positivos registrados. É uma projeção, não uma promessa de retorno.</div>
+</section>
+<div class="notice"><b>Importante sobre a sincronização:</b> esta primeira versão não está conectada ao Itaú. Ela não pede nem armazena sua senha. Os dados ficam salvos neste aparelho. A conexão automática dependerá de uma integração Open Finance autorizada que consiga disponibilizar especificamente o saldo do Cofrinho CDB.</div>
+<div class="footer">Dados guardados localmente neste iPhone · Meu Rendimento</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(n)||0);
+const parse=v=>{let s=String(v||'').trim().replace(/\\s/g,'');if(s.includes(','))s=s.replace(/\\./g,'').replace(',','.');return Number(s)||0};
+const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+let records=JSON.parse(localStorage.getItem('mr_records')||'[]');
+$('date').value=today();
+const holidays=new Set(["2026-01-01", "2026-02-16", "2026-02-17", "2026-04-03", "2026-04-21", "2026-05-01", "2026-06-04", "2026-06-24", "2026-07-02", "2026-09-07", "2026-10-12", "2026-11-02", "2026-11-15", "2026-11-20", "2026-12-08", "2026-12-25", "2027-01-01", "2027-02-08", "2027-02-09", "2027-03-26", "2027-04-21", "2027-05-01", "2027-05-27", "2027-06-24", "2027-07-02", "2027-09-07", "2027-10-12", "2027-11-02", "2027-11-15", "2027-11-20", "2027-12-08", "2027-12-25", "2028-01-01", "2028-02-28", "2028-02-29", "2028-04-14", "2028-04-21", "2028-05-01", "2028-06-15", "2028-06-24", "2028-07-02", "2028-09-07", "2028-10-12", "2028-11-02", "2028-11-15", "2028-11-20", "2028-12-08", "2028-12-25", "2029-01-01", "2029-02-12", "2029-02-13", "2029-03-30", "2029-04-21", "2029-05-01", "2029-05-31", "2029-06-24", "2029-07-02", "2029-09-07", "2029-10-12", "2029-11-02", "2029-11-15", "2029-11-20", "2029-12-08", "2029-12-25", "2030-01-01", "2030-03-04", "2030-03-05", "2030-04-19", "2030-04-21", "2030-05-01", "2030-06-20", "2030-06-24", "2030-07-02", "2030-09-07", "2030-10-12", "2030-11-02", "2030-11-15", "2030-11-20", "2030-12-08", "2030-12-25"]);
+function weekday(date){let d=new Date(date+'T12:00:00').getDay();return d!==0&&d!==6&&!holidays.has(date)}
+function calc(){
+ records.sort((a,b)=>a.date.localeCompare(b.date));
+ records.forEach((r,i)=>{if(i===0){r.yield=0;return}let prev=records[i-1];let delta=r.balance-prev.balance;let adjustment=r.flowType==='deposit'?r.flowAmount:r.flowType==='withdraw'?-r.flowAmount:0;r.yield=weekday(r.date)?Math.max(0,delta-adjustment):0;});
+ localStorage.setItem('mr_records',JSON.stringify(records));
+ let latest=records[records.length-1];
+ $('balance').textContent=latest?money(latest.balance):money(0);
+ $('updated').textContent=latest?'Último saldo registrado em '+new Date(latest.date+'T12:00:00').toLocaleDateString('pt-BR'):'Nenhuma atualização registrada';
+ let positive=records.filter(r=>r.yield>0);
+ $('lastYield').textContent=money(latest?latest.yield:0);
+ let now=today().slice(0,7), total=records.filter(r=>r.date.slice(0,7)===now).reduce((s,r)=>s+r.yield,0);
+ $('monthYield').textContent=money(total);
+ let avg=positive.length?positive.reduce((s,r)=>s+r.yield,0)/positive.length:0;
+ $('goal').textContent=avg?money(Math.max(0,10-avg))+' para alcançar a meta':'Aguardando registros';
+ const byDate=new Map(records.map(r=>[r.date,r]));
+ let daily=[];
+ if(records.length){
+   let cursor=new Date(records[0].date+'T12:00:00'), finish=new Date(records[records.length-1].date+'T12:00:00');
+   while(cursor<=finish){
+     let key=[cursor.getFullYear(),String(cursor.getMonth()+1).padStart(2,'0'),String(cursor.getDate()).padStart(2,'0')].join('-');
+     let rec=byDate.get(key), isBiz=weekday(key);
+     daily.push({date:key,rec,yield:rec?rec.yield:(isBiz?null:0)});
+     cursor.setDate(cursor.getDate()+1);
+   }
+ }
+ $('history').innerHTML=daily.reverse().map(d=>`<tr><td>${new Date(d.date+'T12:00:00').toLocaleDateString('pt-BR')}</td><td>${d.rec?money(d.rec.balance):'<span class="zero">—</span>'}</td><td class="${d.yield===null?'zero':d.yield>0?'green':'zero'}">${d.yield===null?'Sem registro':money(d.yield)}</td></tr>`).join('');
+ $('empty').style.display=records.length?'none':'block';
+}
+$('save').onclick=()=>{
+ let date=$('date').value, balance=parse($('amount').value), flowType=$('flowType').value, flowAmount=parse($('flowAmount').value);
+ if(!date||balance<=0){alert('Informe a data e um saldo válido.');return}
+ if(flowType!=='none'&&flowAmount<=0){alert('Informe o valor da movimentação.');return}
+ if(flowType==='none')flowAmount=0;
+ let idx=records.findIndex(r=>r.date===date);
+ let item={date,balance,flowType,flowAmount};
+ if(idx>=0)records[idx]=item;else records.push(item);
+ calc();$('amount').value='';$('flowAmount').value='';$('flowType').value='none';
+};
+$('export').onclick=()=>{
+ let rows=[['Data','Saldo','Rendimento calculado'],...records.map(r=>[r.date,r.balance.toFixed(2),r.yield.toFixed(2)])];
+ let csv=rows.map(r=>r.join(';')).join('\\n');
+ let blob=new Blob(['\\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='meu-rendimento.csv';a.click();URL.revokeObjectURL(a.href);
+};
+calc();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>

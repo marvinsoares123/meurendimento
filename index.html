@@ -17,6 +17,29 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% -15%,#1b4437 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(30px + env(safe-area-inset-bottom))}
 button,input,select{font:inherit}.wrap{max-width:760px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 2px 20px}.brand{font-size:20px;font-weight:800;letter-spacing:-.6px}.sub{color:var(--muted);font-size:12px;margin-top:5px}.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#275b48,#153127);display:grid;place-items:center;color:var(--green);font-weight:900;border:1px solid #3b725b}
 .card{background:linear-gradient(145deg,#14231f,#0f1917);border:1px solid var(--line);border-radius:20px;padding:19px;margin-bottom:14px;box-shadow:0 12px 30px #0002}.hero{background:linear-gradient(135deg,#16392d,#10231d 65%,#101a18);border-color:#315c49}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);font-weight:800}.balance{font-size:clamp(32px,8vw,43px);font-weight:850;letter-spacing:-1.8px;margin:10px 0 4px;font-variant-numeric:tabular-nums}.updated{font-size:12px;color:#b0c5bb}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}.stat{background:#0a1511a8;border:1px solid #335344;border-radius:14px;padding:13px;min-width:0}.stat span{display:block;color:var(--muted);font-size:11px;line-height:1.35;margin-bottom:7px}.stat strong{font-size:clamp(16px,4vw,20px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.green{color:var(--green)}.red{color:var(--red)}.muted{color:var(--muted)}.section{font-size:16px;font-weight:800;margin:22px 2px 11px;letter-spacing:-.2px}.section-note{font-size:11px;color:var(--muted);font-weight:400;margin-top:4px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:7px;min-width:0}.field.full{grid-column:1/-1}label{font-size:12px;color:var(--muted)}input,select{width:100%;background:#091410;border:1px solid #2b4539;border-radius:12px;padding:13px;color:var(--text);font-size:15px;outline:none;min-width:0}input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #55e0a81a}.btn{border:0;border-radius:12px;padding:13px 16px;font-weight:800;font-size:13px;background:var(--green);color:#07140f;cursor:pointer}.btn:active{transform:translateY(1px)}.btn.secondary{background:#1b3028;color:var(--text);border:1px solid #345244}.btn.danger{background:#351d1e;color:#ffaaaa;border:1px solid #693638}.btn.small{padding:8px 10px;font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions .btn{flex:1}.hint{font-size:11px;color:var(--muted);line-height:1.55;margin-top:10px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px}.toolbar .section{margin-bottom:11px}.table-wrap{overflow-x:auto}.table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}.table th{text-align:left;color:var(--muted);font-weight:700;font-size:10px;padding:11px 7px;border-bottom:1px solid var(--line)}.table td{padding:12px 7px;border-bottom:1px solid #20342c;font-variant-numeric:tabular-nums}.table td:last-child,.table th:last-child{text-align:right}.empty{color:var(--muted);font-size:13px;text-align:center;padding:25px 8px}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#18382b;color:var(--green);font-size:10px}.notice{border:1px solid #584c2c;background:#211d13;color:#e8d9b4;border-radius:13px;padding:13px;font-size:11px;line-height:1.55;margin-top:14px}.chart{width:100%;height:180px;display:block;margin-top:10px}.chart-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.goal-line{display:flex;align-items:center;justify-content:space-between;gap:10px}.goal-line input{max-width:125px}.goal-value{font-size:25px;font-weight:850;letter-spacing:-.7px;margin:13px 0 5px}.bottom-nav{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(720px,calc(100% - 22px));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;background:#0b1713ee;backdrop-filter:blur(18px);border:1px solid #315044;border-radius:19px;box-shadow:0 12px 35px #0009}.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px;border-radius:12px;color:#9bb2a7;text-decoration:none;font-size:10px;font-weight:700}.bottom-nav a:focus,.bottom-nav a:hover{background:#1b382c;color:#55e0a8}.bottom-nav .nav-icon{font-size:17px;line-height:1}.footer{text-align:center;color:#71877d;font-size:10px;padding:20px 4px}.hidden{display:none!important}.record-actions{display:flex;gap:5px;justify-content:flex-end}.yield-entry{display:grid;grid-template-columns:1fr 1fr;gap:10px}.yield-history{max-height:230px;overflow:auto}.yield-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid #20342c;font-size:12px}.record-actions button{padding:6px 8px;font-size:10px}@media(max-width:440px){.card{padding:15px}.stats{gap:7px}.stat{padding:10px}.formgrid{gap:9px}.toolbar{align-items:flex-end}.toolbar .btn{max-width:112px}.balance{letter-spacing:-1.3px}}
+
+/* Tabelas mensais no estilo aprovado */
+.monthly-card{background:#fff!important;color:#101a33!important;border:1px solid #e1e6f2!important;border-radius:22px!important;box-shadow:0 8px 28px #10224a12!important;padding:16px!important}
+.monthly-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 16px}
+.monthly-title{font-size:clamp(18px,4.8vw,25px);font-weight:850;letter-spacing:-.6px;color:#101a33}
+.monthly-icon{font-size:25px;color:#2454b5;margin-right:9px}
+.monthly-scroll{overflow-x:auto;border-radius:15px}
+.monthly-table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px;color:#101a33;font-variant-numeric:tabular-nums}
+.monthly-table th{background:#1c2945;color:#fff;text-align:center;font-size:11px;font-weight:800;padding:13px 9px;border-right:1px solid #43506b}
+.monthly-table th:first-child{text-align:left;border-radius:13px 0 0 0}
+.monthly-table th:last-child{border-radius:0 13px 0 0;border-right:0}
+.monthly-table td{padding:12px 9px;text-align:center;border-right:1px solid #dce2ef;border-bottom:1px solid #e8ecf4}
+.monthly-table td:first-child{text-align:left;font-weight:800}
+.monthly-table td:last-child{border-right:0}
+.monthly-table tbody tr:nth-child(even){background:#f1f3f8}
+.monthly-table tbody tr:last-child td:first-child{border-radius:0 0 0 12px}
+.monthly-table tbody tr:last-child td:last-child{border-radius:0 0 12px 0}
+.monthly-table .final-balance{font-weight:850;color:#102b68;background:#e5edff}
+.monthly-table .positive{color:#13864e;font-weight:800}
+.monthly-table .negative{color:#d92738;font-weight:800}
+.monthly-table .no-data{text-align:center;color:#65718a;padding:24px}
+@media(max-width:440px){.monthly-card{padding:12px!important}.monthly-table{font-size:10px}.monthly-table th{font-size:9px;padding:11px 7px}.monthly-table td{padding:11px 7px}.monthly-title{font-size:17px}}
+
 </style>
 </head>
 <body><main class="wrap">
@@ -50,8 +73,8 @@ button,input,select{font:inherit}.wrap{max-width:760px;margin:auto}.top{display:
  <div class="eyebrow" style="margin-top:16px">Lançamentos diários</div><div id="yieldHistory" class="yield-history"><div class="empty">Nenhum rendimento lançado.</div></div>
  <div class="hint">Use esta função para lançar rendimentos que você conferiu no Itaú. Só lance datas posteriores ao último saldo real registrado. Ao registrar um novo saldo bancário, os lançamentos anteriores ficam incorporados à conferência e não são somados duas vezes.</div>
 </section>
-<div class="section">Comparação mês a mês</div><section class="card" id="comparacao"><div class="eyebrow">Rendimento registrado em cada mês</div><svg class="chart" id="monthChart" viewBox="0 0 640 220" preserveAspectRatio="none" aria-label="Gráfico de rendimentos mensais"></svg><div class="hint" id="monthSummary">Compare seus rendimentos mensais.</div></section><div class="section">Evolução do saldo</div>
-<section class="card" id="evolucao"><div class="eyebrow">Histórico visual</div><svg class="chart" id="chart" viewBox="0 0 640 180" preserveAspectRatio="none" role="img" aria-label="Gráfico de evolução do saldo"><text x="320" y="90" fill="#91a79e" text-anchor="middle" font-size="13">Seus registros aparecerão aqui</text></svg><div class="chart-labels"><span id="chartStart">Início</span><span id="chartEnd">Mais recente</span></div></section>
+<div class="section">Comparação mês a mês</div><section class="card monthly-card" id="comparacao"><div class="monthly-heading"><div><span class="monthly-icon">▥</span><span class="monthly-title">Comparação mês a mês</span></div></div><div class="monthly-scroll"><table class="monthly-table"><thead><tr><th>Mês</th><th>Rendimento</th><th>Média por dia útil</th><th>Variação</th></tr></thead><tbody id="monthTable"></tbody></table></div><div class="hint" id="monthSummary" style="color:#65718a">Compare seus rendimentos mensais.</div></section><div class="section">Evolução do saldo</div>
+<section class="card monthly-card" id="evolucao"><div class="monthly-heading"><div><span class="monthly-icon">↗</span><span class="monthly-title">Evolução do saldo</span></div></div><div class="monthly-scroll"><table class="monthly-table"><thead><tr><th>Mês</th><th>Saldo Inicial</th><th>Rendimento</th><th>Saldo Final</th></tr></thead><tbody id="balanceMonthTable"></tbody></table></div></section>
 <div class="toolbar"><div class="section">Histórico de registros</div><button class="btn secondary small" id="exportCsv">Exportar CSV</button></div>
 <section class="card" id="historico" style="padding:10px 13px"><div class="table-wrap"><table class="table"><thead><tr><th>Data</th><th>Saldo</th><th>Rendimento do período</th><th></th></tr></thead><tbody id="history"></tbody></table></div><div class="empty" id="empty">Nenhum registro salvo ainda.</div></section>
 <div class="section">Meta de rendimento</div>
@@ -105,7 +128,7 @@ function businessDays(a,b){let start=new Date(a+'T12:00:00'),end=new Date(b+'T12
  $('dailyAverage').textContent=allDays?money(averageTotal/allDays):money(0);$('totalYield').textContent=money(total);$('manualYieldTotal').textContent=money(manualTotal);$('combinedYieldTotal').textContent=money(total);
  const month=today().slice(0,7),monthSnapshot=periods.filter(r=>r.date.slice(0,7)===month).reduce((s,r)=>s+r.periodYield,0),monthPending=pending.filter(y=>y.date.slice(0,7)===month).reduce((s,y)=>s+y.amount,0);$('monthYield').textContent=money(monthSnapshot+monthPending);
  $('lastYield').textContent=pending.length?money(pending.at(-1).amount):(latest&&records.length>1?money(latest.periodYield):money(0));
- persistAll();renderHistory();renderChart();renderMonthChart();renderGoal(averageTotal,allDays,{balance:effectiveBalance});renderDailyYields(pending);
+ persistAll();renderHistory();renderMonthlyTables();renderGoal(averageTotal,allDays,{balance:effectiveBalance});renderDailyYields(pending);
 }
 function renderHistory(){
  const body=$('history');body.replaceChildren();const list=[...records].reverse();
@@ -116,14 +139,38 @@ function renderChart(){
  const svg=$('chart');svg.replaceChildren();if(records.length<2){const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x','320');t.setAttribute('y','90');t.setAttribute('text-anchor','middle');t.setAttribute('fill','#91a79e');t.setAttribute('font-size','13');t.textContent='Adicione mais um registro para visualizar a evolução';svg.append(t);$('chartStart').textContent=records[0]?new Date(records[0].date+'T12:00:00').toLocaleDateString('pt-BR'):'Início';$('chartEnd').textContent='Mais recente';return}
  const vals=records.map(r=>r.balance),min=Math.min(...vals),max=Math.max(...vals),range=max-min||1;const pts=vals.map((v,i)=>({x:18+i*(604/(vals.length-1)),y:150-((v-min)/range)*120}));const ns='http://www.w3.org/2000/svg';const line=document.createElementNS(ns,'polyline');line.setAttribute('points',pts.map(p=>p.x+','+p.y).join(' '));line.setAttribute('fill','none');line.setAttribute('stroke','#55e0a8');line.setAttribute('stroke-width','4');line.setAttribute('stroke-linecap','round');line.setAttribute('stroke-linejoin','round');svg.append(line);pts.forEach(p=>{const c=document.createElementNS(ns,'circle');c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('r','4');c.setAttribute('fill','#55e0a8');svg.append(c)});$('chartStart').textContent=new Date(records[0].date+'T12:00:00').toLocaleDateString('pt-BR');$('chartEnd').textContent=new Date(records.at(-1).date+'T12:00:00').toLocaleDateString('pt-BR');
 }
-function renderMonthChart(){
- const svg=$('monthChart');svg.replaceChildren();const map=new Map();
- records.forEach(r=>{if(r.businessDays){const k=r.date.slice(0,7);map.set(k,(map.get(k)||0)+Number(r.periodYield||0))}});const latest=records.at(-1);dailyYields.filter(y=>!latest||y.date>latest.date).forEach(y=>{const k=y.date.slice(0,7);map.set(k,(map.get(k)||0)+Number(y.amount||0))});
- const months=[...map.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-12),ns='http://www.w3.org/2000/svg';
- if(!months.length){const t=document.createElementNS(ns,'text');t.setAttribute('x','320');t.setAttribute('y','105');t.setAttribute('text-anchor','middle');t.setAttribute('fill','#91a79e');t.textContent='Registre saldos em datas diferentes';svg.append(t);$('monthSummary').textContent='Ainda não há rendimentos mensais para comparar.';return}
- const max=Math.max(1,...months.map(x=>Math.abs(x[1]))),w=600/months.length;
- months.forEach(([k,v],i)=>{const x=20+i*w+5,h=Math.max(2,Math.abs(v)/max*135),y=155-h;const r=document.createElementNS(ns,'rect');r.setAttribute('x',x);r.setAttribute('y',v>=0?y:155);r.setAttribute('width',Math.max(8,w-10));r.setAttribute('height',h);r.setAttribute('rx','5');r.setAttribute('fill',v>=0?'#55e0a8':'#ff8585');svg.append(r);const l=document.createElementNS(ns,'text');l.setAttribute('x',x+(w-10)/2);l.setAttribute('y','178');l.setAttribute('text-anchor','middle');l.setAttribute('fill','#a8bdb3');l.setAttribute('font-size','10');l.textContent=k.slice(5,7)+'/'+k.slice(2,4);svg.append(l);const a=document.createElementNS(ns,'text');a.setAttribute('x',x+(w-10)/2);a.setAttribute('y',Math.max(12,y-7));a.setAttribute('text-anchor','middle');a.setAttribute('fill','#f2f8f4');a.setAttribute('font-size','10');a.textContent=money(v);svg.append(a)});
- const best=[...months].sort((a,b)=>b[1]-a[1])[0];$('monthSummary').textContent='Melhor mês exibido: '+best[0].slice(5,7)+'/'+best[0].slice(0,4)+' — '+money(best[1])+'.';
+function renderMonthlyTables(){
+ const monthBody=$('monthTable'),balanceBody=$('balanceMonthTable');
+ monthBody.replaceChildren();balanceBody.replaceChildren();
+ const monthly=new Map(),firstMonth=records.length?records[0].date.slice(0,7):today().slice(0,7),lastMonth=today().slice(0,7);
+ const start=new Date(firstMonth+'-01T12:00:00'),finish=new Date(lastMonth+'-01T12:00:00');
+ for(let d=new Date(start);d<=finish;d.setMonth(d.getMonth()+1)){
+  const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+  monthly.set(key,{yield:0,days:0,initial:0,final:0,hasBalance:false});
+ }
+ records.forEach(r=>{const key=r.date.slice(0,7);if(!monthly.has(key))monthly.set(key,{yield:0,days:0,initial:0,final:0,hasBalance:false});const m=monthly.get(key);if(Number(r.businessDays)>0){m.yield+=Number(r.periodYield||0);m.days+=Number(r.businessDays||0)}});
+ const latest=records.at(-1);
+ dailyYields.filter(y=>!latest||y.date>latest.date).forEach(y=>{const key=y.date.slice(0,7);if(!monthly.has(key))monthly.set(key,{yield:0,days:0,initial:0,final:0,hasBalance:false});const m=monthly.get(key);m.yield+=Number(y.amount||0);if(isBusinessDate(y.date))m.days++});
+ const keys=[...monthly.keys()].sort();
+ let carried=records.length?Number(records[0].balance||0):0;
+ keys.forEach((key,index)=>{
+  const m=monthly.get(key),prior=records.filter(r=>r.date<key+'-01').at(-1),inside=records.filter(r=>r.date.slice(0,7)===key);
+  m.initial=prior?Number(prior.balance||0):carried;
+  if(inside.length){const last=inside.at(-1);m.final=Number(last.balance||0)+dailyYields.filter(y=>y.date>last.date&&y.date.slice(0,7)===key).reduce((s,y)=>s+Number(y.amount||0),0);m.hasBalance=true}
+  else {const prev=keys.slice(0,index).reverse().map(k=>monthly.get(k)).find(x=>x.hasBalance);m.final=prev?prev.final:m.initial}
+  if(inside.length||dailyYields.some(y=>y.date.slice(0,7)===key&&(!latest||y.date>latest.date)))m.hasBalance=true;
+  carried=m.final;
+ });
+ const displayKeys=keys.slice(-6).reverse();
+ if(!displayKeys.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.className='no-data';td.textContent='Ainda não há dados mensais para exibir.';tr.append(td);monthBody.append(tr);const tr2=tr.cloneNode(true);tr2.firstChild.textContent='Registre seu saldo para começar.';balanceBody.append(tr2);$('monthSummary').textContent='Seus meses aparecerão aqui conforme os registros forem adicionados.';return}
+ const fmtMonth=k=>{const [y,m]=k.split('-');return new Date(Number(y),Number(m)-1,1).toLocaleDateString('pt-BR',{month:'short',year:'numeric'}).replace('.','')};
+ const cell=(tr,value,cls='')=>{const td=document.createElement('td');td.textContent=value;if(cls)td.className=cls;tr.append(td);return td};
+ displayKeys.forEach((key,i)=>{
+  const m=monthly.get(key),prev=monthly.get(keys[keys.indexOf(key)-1]),avg=m.days?m.yield/m.days:0,variation=prev&&prev.yield!==0?((m.yield-prev.yield)/Math.abs(prev.yield))*100:null;
+  const tr=document.createElement('tr');cell(tr,fmtMonth(key));cell(tr,money(m.yield));cell(tr,m.days?money(avg):'—');cell(tr,variation===null?'—':(variation>=0?'▲ +':'▼ ')+Math.abs(variation).toFixed(1).replace('.',',')+'%',variation===null?'':variation>=0?'positive':'negative');monthBody.append(tr);
+  const br=document.createElement('tr');cell(br,fmtMonth(key));cell(br,money(m.initial));cell(br,money(m.yield));cell(br,m.hasBalance?money(m.final):'—','final-balance');balanceBody.append(br);
+ });
+ $('monthSummary').textContent='A média considera somente dias úteis. Feriados e fins de semana não entram na contagem.';
 }
 function renderDailyYields(pending){
  const entries=[...dailyYields].sort((a,b)=>a.date.localeCompare(b.date)),host=$('yieldHistory');host.replaceChildren();let cumulative=0;const points=[];

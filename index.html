@@ -119,6 +119,40 @@ input:focus,select:focus{border-color:#7599d8;box-shadow:0 0 0 3px #7599d81f}
 #goalProgress, #yieldChart polyline, #yieldChart circle{stroke:#8ab4ff}
 @media(max-width:440px){.card{padding:15px}.monthly-card{padding:12px!important}}
 
+
+/* Tema escuro definitivo: sobrescreve também os estilos antigos das tabelas */
+:root{color-scheme:dark;--bg:#0b0f18;--panel:#151b28;--panel2:#1b2333;--line:#303b50;--muted:#9aa8bf;--text:#edf2fb;--green:#8ab4ff;--red:#ff8995;--gold:#e8c879;--blue:#8ab4ff}
+body{background:radial-gradient(ellipse at 80% -15%,#1b2a48 0,transparent 42%),var(--bg)!important;color:var(--text)!important}
+.mark{background:linear-gradient(145deg,#1b2a48,#17243d)!important;color:#8ab4ff!important;border:1px solid #263b63!important}
+.card{background:linear-gradient(145deg,#151b28,#121824)!important;border:1px solid #303b50!important;box-shadow:0 12px 30px #0005!important;color:#edf2fb!important}
+.hero{background:linear-gradient(135deg,#1b2a48,#17243d 72%,#121824)!important;border-color:#263b63!important}
+.updated{color:#c2cee2!important}
+.stat{background:#0f1623!important;border-color:#35435c!important}
+input,select{background:#0e1522!important;border-color:#35435c!important;color:#edf2fb!important}
+input:focus,select:focus{border-color:#8ab4ff!important;box-shadow:0 0 0 3px #7599d81f!important}
+.btn{background:#8ab4ff!important;color:#0b0f18!important}
+.btn.secondary{background:#202b40!important;color:#edf2fb!important;border-color:#35435c!important}
+.btn.danger{background:#3a2029!important;color:#ffb3bc!important;border-color:#70404c!important}
+.table td{border-bottom-color:#293448!important}
+.bottom-nav{background:#0b0f18ee!important;border-color:#303b50!important}
+.bottom-nav a{color:#aab7cd!important}
+.bottom-nav a:focus,.bottom-nav a:hover{background:#202b40!important;color:#8ab4ff!important}
+.footer{color:#71809a!important}
+.monthly-card{background:#151b28!important;color:#edf2fb!important;border-color:#303b50!important;box-shadow:0 8px 28px #0005!important}
+.monthly-title{color:#edf2fb!important}
+.monthly-icon{color:#8ab4ff!important}
+.monthly-controls label{color:#aab7cd!important}
+.monthly-select{background:#0e1522!important;color:#edf2fb!important;border-color:#35435c!important}
+.monthly-table{color:#e6edfa!important}
+.monthly-table th{background:#1b2a48!important;color:#edf2fb!important;border-color:#40577f!important}
+.monthly-table td{border-right-color:#293448!important;border-bottom-color:#293448!important}
+.monthly-table tbody tr:nth-child(odd){background:#151b28!important}
+.monthly-table tbody tr:nth-child(even){background:#1b2333!important}
+.monthly-table .final-balance{color:#c6d8ff!important;background:#233653!important}
+.monthly-table .positive{color:#9bc2ff!important}
+.monthly-table .negative{color:#ff8995!important}
+.monthly-table .no-data{color:#aab7cd!important}
+
 </style>
 </head>
 <body><main class="wrap">

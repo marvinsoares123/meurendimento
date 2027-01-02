@@ -154,6 +154,17 @@ input:focus,select:focus{border-color:#8ab4ff!important;box-shadow:0 0 0 3px #75
 .monthly-table .no-data{color:#aab7cd!important}
 
 
+/* Histórico padronizado com as tabelas mensais */
+.history-table{min-width:560px}
+.history-table th:last-child,.history-table td:last-child{text-align:right}
+.history-table td{vertical-align:middle}
+.history-table .history-yield-cell{min-width:170px;text-align:left}
+.history-date-detail{display:block;margin-top:4px;color:#9aa8bf;font-size:10px}
+#historico .monthly-heading{flex-wrap:wrap}
+#historico .monthly-controls{flex-wrap:wrap;justify-content:flex-end}
+#historico .monthly-controls .btn{white-space:nowrap}
+@media(max-width:440px){#historico .monthly-controls{width:100%;justify-content:space-between}.history-table{min-width:520px}}
+
 /* Histórico: leitura rápida do resultado de cada período */
 .history-yield-cell{min-width:170px!important;text-align:left!important;white-space:normal!important}
 .history-yield-value{display:block;font-size:13px;font-weight:850;font-variant-numeric:tabular-nums}
@@ -192,8 +203,8 @@ input:focus,select:focus{border-color:#8ab4ff!important;box-shadow:0 0 0 3px #75
 </section>
 <div class="section">Comparação mês a mês</div><section class="card monthly-card" id="comparacao"><div class="monthly-heading"><div><span class="monthly-icon">▥</span><span class="monthly-title">Comparação mês a mês</span></div><div class="monthly-controls"><label for="monthRange">Período</label><select class="monthly-select" id="monthRange"><option value="6">Últimos 6 meses</option><option value="12">Últimos 12 meses</option><option value="24">Últimos 2 anos</option><option value="60">Últimos 5 anos</option><option value="all">Histórico completo</option></select></div></div><div class="monthly-scroll"><table class="monthly-table"><thead><tr><th>Mês</th><th>Rendimento</th><th>Média por dia útil</th><th>Variação</th></tr></thead><tbody id="monthTable"></tbody></table></div><div class="hint" id="monthSummary" style="color:#65718a">Compare seus rendimentos mensais.</div></section><div class="section">Evolução do saldo</div>
 <section class="card monthly-card" id="evolucao"><div class="monthly-heading"><div><span class="monthly-icon">↗</span><span class="monthly-title">Evolução do saldo</span></div><div class="monthly-controls"><label for="balanceRange">Período</label><select class="monthly-select" id="balanceRange"><option value="6">Últimos 6 meses</option><option value="12">Últimos 12 meses</option><option value="24">Últimos 2 anos</option><option value="60">Últimos 5 anos</option><option value="all">Histórico completo</option></select></div></div><div class="monthly-scroll"><table class="monthly-table"><thead><tr><th>Mês</th><th>Saldo Inicial</th><th>Rendimento</th><th>Saldo Final</th></tr></thead><tbody id="balanceMonthTable"></tbody></table></div></section>
-<div class="toolbar"><div class="section">Histórico de registros</div><button class="btn secondary small" id="exportCsv">Exportar CSV</button></div>
-<section class="card" id="historico" style="padding:10px 13px"><div class="table-wrap"><table class="table"><thead><tr><th>Data</th><th>Saldo</th><th>Rendimento do período</th><th></th></tr></thead><tbody id="history"></tbody></table></div><div class="empty" id="empty">Nenhum registro salvo ainda.</div></section>
+<div class="section">Histórico de registros</div>
+<section class="card monthly-card" id="historico"><div class="monthly-heading"><div><span class="monthly-icon">▤</span><span class="monthly-title">Histórico de registros</span></div><div class="monthly-controls"><label for="historyRange">Período</label><select class="monthly-select" id="historyRange"><option value="6">Últimos 6 meses</option><option value="12">Últimos 12 meses</option><option value="24">Últimos 2 anos</option><option value="60">Últimos 5 anos</option><option value="all">Histórico completo</option></select><button class="btn secondary small" id="exportCsv">Exportar CSV</button></div></div><div class="monthly-scroll"><table class="monthly-table history-table"><thead><tr><th>Data</th><th>Saldo</th><th>Rendimento do período</th><th>Ações</th></tr></thead><tbody id="history"></tbody></table></div><div class="empty" id="empty">Nenhum registro salvo ainda.</div></section>
 <div class="section">Meta de rendimento</div>
 <section class="card" id="metas">
  <div class="goal-line"><div><div class="eyebrow">Meta por dia útil</div><div class="section-note">Defina quanto gostaria de acompanhar como referência.</div></div><input id="goalInput" inputmode="decimal" value="10,00" aria-label="Meta diária em reais"></div>
@@ -248,9 +259,35 @@ function businessDays(a,b){let start=new Date(a+'T12:00:00'),end=new Date(b+'T12
  persistAll();renderHistory();renderMonthlyTables();renderGoal(averageYieldTotal,days,{balance:effectiveBalance});
 }
 function renderHistory(){
- const body=$('history');body.replaceChildren();const list=[...records].reverse();
- list.forEach(r=>{const tr=document.createElement('tr');const date=document.createElement('td');const dateText=document.createElement('div');dateText.textContent=new Date(r.date+'T12:00:00').toLocaleDateString('pt-BR');const typeText=document.createElement('small');typeText.textContent=r.dayType||dateType(r.date);typeText.style.display='block';typeText.style.marginTop='4px';typeText.style.fontSize='10px';typeText.style.color=isBusinessDate(r.date)?'#91a79e':(dateType(r.date)==='Feriado'?'#edc778':'#8abaff');date.append(dateText,typeText);const bal=document.createElement('td');bal.textContent=money(r.balance);const y=document.createElement('td');y.className='history-yield-cell';const yieldValue=document.createElement('strong');yieldValue.className='history-yield-value '+(r.periodYield>0?'yield-positive':r.periodYield<0?'yield-negative':'yield-zero');yieldValue.textContent=(r.periodYield>0?'+':'')+money(r.periodYield);const yieldStatus=document.createElement('span');yieldStatus.className='yield-status '+(r.periodYield>0?'yield-positive':r.periodYield<0?'yield-negative':'yield-zero');yieldStatus.textContent=r.periodYield>0?'Rendeu':r.periodYield<0?'Variação negativa':'Sem rendimento';const yieldDetail=document.createElement('small');yieldDetail.className='history-yield-detail';yieldDetail.textContent=(r.businessDays||0)+' dias úteis no intervalo · '+dateType(r.date);y.append(yieldValue,yieldStatus,yieldDetail);const actions=document.createElement('td');const wrap=document.createElement('div');wrap.className='record-actions';const edit=document.createElement('button');edit.className='btn secondary small';edit.textContent='Editar';edit.onclick=()=>{ $('date').value=r.date;$('amount').value=String(r.balance.toFixed(2)).replace('.',',');$('flowType').value=r.flowType;$('flowAmount').value=String(r.flowAmount||0).replace('.',',');$('amount').focus();window.scrollTo({top:0,behavior:'smooth'})};const del=document.createElement('button');del.className='btn danger small';del.textContent='Excluir';del.onclick=()=>{if(confirm('Excluir o registro de '+date.textContent+'?')){records=records.filter(x=>x.date!==r.date);calculate()}};wrap.append(edit,del);actions.append(wrap);tr.append(date,bal,y,actions);body.append(tr)});
- $('empty').classList.toggle('hidden',records.length>0);
+ const body=$('history');body.replaceChildren();
+ const range=$('historyRange')?.value||'all';
+ let visible=[...records].reverse();
+ if(range!=='all'){
+  const months=Number(range),cutoff=new Date();cutoff.setDate(1);cutoff.setHours(12,0,0,0);cutoff.setMonth(cutoff.getMonth()-months+1);
+  const minDate=cutoff.getFullYear()+'-'+String(cutoff.getMonth()+1).padStart(2,'0')+'-01';
+  visible=visible.filter(r=>r.date>=minDate);
+ }
+ visible.forEach(r=>{
+  const tr=document.createElement('tr');
+  const date=document.createElement('td');
+  const dateText=document.createElement('strong');dateText.textContent=new Date(r.date+'T12:00:00').toLocaleDateString('pt-BR');
+  const typeText=document.createElement('small');typeText.textContent=r.dayType||dateType(r.date);typeText.className='history-date-detail';
+  date.append(dateText,typeText);
+  const bal=document.createElement('td');bal.textContent=money(r.balance);
+  const y=document.createElement('td');y.className='history-yield-cell';
+  const yieldValue=document.createElement('strong');yieldValue.className='history-yield-value '+(r.periodYield>0?'yield-positive':r.periodYield<0?'yield-negative':'yield-zero');
+  yieldValue.textContent=(r.periodYield>0?'+':'')+money(r.periodYield);
+  const yieldStatus=document.createElement('span');yieldStatus.className='yield-status '+(r.periodYield>0?'yield-positive':r.periodYield<0?'yield-negative':'yield-zero');
+  yieldStatus.textContent=r.periodYield>0?'Rendeu':r.periodYield<0?'Variação negativa':'Sem rendimento';
+  const yieldDetail=document.createElement('small');yieldDetail.className='history-yield-detail';yieldDetail.textContent=(r.businessDays||0)+' dias úteis no intervalo';
+  y.append(yieldValue,yieldStatus,yieldDetail);
+  const actions=document.createElement('td');const wrap=document.createElement('div');wrap.className='record-actions';
+  const edit=document.createElement('button');edit.className='btn secondary small';edit.textContent='Editar';edit.onclick=()=>{$('date').value=r.date;$('amount').value=String(r.balance.toFixed(2)).replace('.',',');$('flowType').value=r.flowType;$('flowAmount').value=String(r.flowAmount||0).replace('.',',');$('amount').focus();window.scrollTo({top:0,behavior:'smooth'})};
+  const del=document.createElement('button');del.className='btn danger small';del.textContent='Excluir';del.onclick=()=>{if(confirm('Excluir o registro de '+dateText.textContent+'?')){records=records.filter(x=>x.date!==r.date);calculate()}};
+  wrap.append(edit,del);actions.append(wrap);tr.append(date,bal,y,actions);body.append(tr);
+ });
+ $('empty').textContent=visible.length?'':'Nenhum registro encontrado neste período.';
+ $('empty').classList.toggle('hidden',visible.length>0);
 }
 function renderChart(){
  const svg=$('chart');svg.replaceChildren();if(records.length<2){const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x','320');t.setAttribute('y','90');t.setAttribute('text-anchor','middle');t.setAttribute('fill','#91a79e');t.setAttribute('font-size','13');t.textContent='Adicione mais um registro para visualizar a evolução';svg.append(t);$('chartStart').textContent=records[0]?new Date(records[0].date+'T12:00:00').toLocaleDateString('pt-BR'):'Início';$('chartEnd').textContent='Mais recente';return}
@@ -290,6 +327,7 @@ function renderMonthlyTables(){
  $('monthSummary').textContent='A média considera somente dias úteis. Feriados e fins de semana não entram na contagem.';
 }
 ['monthRange','balanceRange'].forEach(id=>$(id).addEventListener('change',renderMonthlyTables));
+$('historyRange').addEventListener('change',renderHistory);
 function renderGoal(total,days,latest){
  const target=Math.max(0,parse($('goalInput').value)||10),avg=days?total/days:0,ratio=target>0?avg/target:0,progress=Math.max(0,Math.min(100,ratio*100)),gap=Math.max(0,target-avg);
  $('goalProgress').style.width=progress+'%';$('goalGap').textContent=days?(ratio>=1?'Meta alcançada!':money(gap)+' por dia útil para chegar'):'Aguardando registros';

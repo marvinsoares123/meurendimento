@@ -155,7 +155,7 @@ input:focus,select:focus{border-color:#8ab4ff!important;box-shadow:0 0 0 3px #75
 
 
 /* Histórico padronizado com as tabelas mensais */
-.history-table{min-width:560px}
+.history-pagination{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 2px 0;color:#9aa8bf;font-size:11px;font-weight:700}.history-pagination button{border:1px solid #35435c;background:#202b40;color:#edf2fb;border-radius:8px;padding:7px 10px;font:inherit;cursor:pointer}.history-pagination button:disabled{opacity:.35;cursor:default}.history-pagination .page-label{flex:1;text-align:center}.history-table{min-width:560px}
 .history-table th:last-child,.history-table td:last-child{text-align:right}
 .history-table td{vertical-align:middle}
 .history-table .history-yield-cell{min-width:170px;text-align:left}
@@ -204,7 +204,7 @@ input:focus,select:focus{border-color:#8ab4ff!important;box-shadow:0 0 0 3px #75
 <div class="section">Comparação mês a mês</div><section class="card monthly-card" id="comparacao"><div class="monthly-heading"><div><span class="monthly-icon">▥</span><span class="monthly-title">Comparação mês a mês</span></div><div class="monthly-controls"><label for="monthRange">Período</label><select class="monthly-select" id="monthRange"><option value="6">Últimos 6 meses</option><option value="12">Últimos 12 meses</option><option value="24">Últimos 2 anos</option><option value="60">Últimos 5 anos</option><option value="all">Histórico completo</option></select></div></div><div class="monthly-scroll"><table class="monthly-table"><thead><tr><th>Mês</th><th>Rendimento</th><th>Média por dia útil</th><th>Variação</th></tr></thead><tbody id="monthTable"></tbody></table></div><div class="hint" id="monthSummary" style="color:#65718a">Compare seus rendimentos mensais.</div></section><div class="section">Evolução do saldo</div>
 <section class="card monthly-card" id="evolucao"><div class="monthly-heading"><div><span class="monthly-icon">↗</span><span class="monthly-title">Evolução do saldo</span></div><div class="monthly-controls"><label for="balanceRange">Período</label><select class="monthly-select" id="balanceRange"><option value="6">Últimos 6 meses</option><option value="12">Últimos 12 meses</option><option value="24">Últimos 2 anos</option><option value="60">Últimos 5 anos</option><option value="all">Histórico completo</option></select></div></div><div class="monthly-scroll"><table class="monthly-table"><thead><tr><th>Mês</th><th>Saldo Inicial</th><th>Rendimento</th><th>Saldo Final</th></tr></thead><tbody id="balanceMonthTable"></tbody></table></div></section>
 <div class="section">Histórico de registros</div>
-<section class="card monthly-card" id="historico"><div class="monthly-heading"><div><span class="monthly-icon">▤</span><span class="monthly-title">Histórico de registros</span></div><div class="monthly-controls"><label for="historyRange">Período</label><select class="monthly-select" id="historyRange"><option value="6">Últimos 6 meses</option><option value="12">Últimos 12 meses</option><option value="24">Últimos 2 anos</option><option value="60">Últimos 5 anos</option><option value="all">Histórico completo</option></select><button class="btn secondary small" id="exportCsv">Exportar CSV</button></div></div><div class="monthly-scroll"><table class="monthly-table history-table"><thead><tr><th>Data</th><th>Saldo</th><th>Rendimento do período</th><th>Ações</th></tr></thead><tbody id="history"></tbody></table></div><div class="empty" id="empty">Nenhum registro salvo ainda.</div></section>
+<section class="card monthly-card" id="historico"><div class="monthly-heading"><div><span class="monthly-icon">▤</span><span class="monthly-title">Histórico de registros</span></div><div class="monthly-controls"><label for="historyRange">Período</label><select class="monthly-select" id="historyRange"><option value="6">Últimos 6 meses</option><option value="12">Últimos 12 meses</option><option value="24">Últimos 2 anos</option><option value="60">Últimos 5 anos</option><option value="all">Histórico completo</option></select><button class="btn secondary small" id="exportCsv">Exportar CSV</button></div></div><div class="monthly-scroll"><table class="monthly-table history-table"><thead><tr><th>Data</th><th>Saldo</th><th>Rendimento do período</th><th>Ações</th></tr></thead><tbody id="history"></tbody></table></div><div class="history-pagination" id="historyPagination"></div><div class="empty" id="empty">Nenhum registro salvo ainda.</div></section>
 <div class="section">Meta de rendimento</div>
 <section class="card" id="metas">
  <div class="goal-line"><div><div class="eyebrow">Meta por dia útil</div><div class="section-note">Defina quanto gostaria de acompanhar como referência.</div></div><input id="goalInput" inputmode="decimal" value="10,00" aria-label="Meta diária em reais"></div>
@@ -283,7 +283,10 @@ function renderHistory(){
   const minDate=cutoff.getFullYear()+'-'+String(cutoff.getMonth()+1).padStart(2,'0')+'-01';
   visible=visible.filter(r=>r.date>=minDate);
  }
- visible.forEach(r=>{
+ const pageSize=6,pageCount=Math.max(1,Math.ceil(visible.length/pageSize));
+ const page=Math.min(Math.max(0,Number(body.dataset.page)||0),pageCount-1);
+ body.dataset.page=String(page);
+ visible.slice(page*pageSize,(page+1)*pageSize).forEach(r=>{
   const tr=document.createElement('tr');
   const date=document.createElement('td');
   const dateText=document.createElement('strong');dateText.textContent=new Date(r.date+'T12:00:00').toLocaleDateString('pt-BR');
@@ -299,11 +302,18 @@ function renderHistory(){
   y.append(yieldValue,yieldStatus,yieldDetail);
   const actions=document.createElement('td');const wrap=document.createElement('div');wrap.className='record-actions';
   const edit=document.createElement('button');edit.className='btn secondary small';edit.textContent='Editar';edit.onclick=()=>{$('date').value=r.date;$('amount').value=String(r.balance.toFixed(2)).replace('.',',');$('flowType').value=r.flowType;$('flowAmount').value=String(r.flowAmount||0).replace('.',',');$('amount').focus();window.scrollTo({top:0,behavior:'smooth'})};
-  const del=document.createElement('button');del.className='btn danger small';del.textContent='Excluir';del.onclick=()=>{if(confirm('Excluir o registro de '+dateText.textContent+'?')){records=records.filter(x=>x.date!==r.date);calculate()}};
+  const del=document.createElement('button');del.className='btn danger small';del.textContent='Excluir';del.onclick=()=>{if(confirm('Excluir o registro de '+dateText.textContent+'?')){records=records.filter(x=>x.date!==r.date);body.dataset.page='0';calculate()}};
   wrap.append(edit,del);actions.append(wrap);tr.append(date,bal,y,actions);body.append(tr);
  });
  $('empty').textContent=visible.length?'':'Nenhum registro encontrado neste período.';
  $('empty').classList.toggle('hidden',visible.length>0);
+ const pager=$('historyPagination');pager.replaceChildren();
+ if(visible.length>pageSize){
+  const prev=document.createElement('button');prev.type='button';prev.textContent='‹ Anterior';prev.disabled=page===0;prev.onclick=()=>{body.dataset.page=String(page-1);renderHistory()};
+  const label=document.createElement('span');label.className='page-label';label.textContent='Página '+(page+1)+' de '+pageCount+' · '+visible.length+' registros';
+  const next=document.createElement('button');next.type='button';next.textContent='Próxima ›';next.disabled=page>=pageCount-1;next.onclick=()=>{body.dataset.page=String(page+1);renderHistory()};
+  pager.append(prev,label,next);
+ }
 }
 function renderChart(){
  const svg=$('chart');svg.replaceChildren();if(records.length<2){const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x','320');t.setAttribute('y','90');t.setAttribute('text-anchor','middle');t.setAttribute('fill','#91a79e');t.setAttribute('font-size','13');t.textContent='Adicione mais um registro para visualizar a evolução';svg.append(t);$('chartStart').textContent=records[0]?new Date(records[0].date+'T12:00:00').toLocaleDateString('pt-BR'):'Início';$('chartEnd').textContent='Mais recente';return}
@@ -343,7 +353,7 @@ function renderMonthlyTables(){
  $('monthSummary').textContent='A média considera somente dias úteis. Feriados e fins de semana não entram na contagem.';
 }
 ['monthRange','balanceRange'].forEach(id=>$(id).addEventListener('change',renderMonthlyTables));
-$('historyRange').addEventListener('change',renderHistory);
+$('historyRange').addEventListener('change',()=>{$('history').dataset.page='0';renderHistory()});
 function renderGoal(total,days,latest){
  const target=Math.max(0,parse($('goalInput').value)||10),avg=days?total/days:0,ratio=target>0?avg/target:0,progress=Math.max(0,Math.min(100,ratio*100)),gap=Math.max(0,target-avg);
  $('goalProgress').style.width=progress+'%';$('goalGap').textContent=days?(ratio>=1?'Meta alcançada!':money(gap)+' por dia útil para chegar'):'Aguardando registros';

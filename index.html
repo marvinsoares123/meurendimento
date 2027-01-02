@@ -349,7 +349,7 @@ function renderMonthlyTables(){
  let carried=records.length?Number(records[0].balance||0):0;
  keys.forEach((key,index)=>{
   const m=monthly.get(key),prior=records.filter(r=>r.date<key+'-01').at(-1),inside=records.filter(r=>r.date.slice(0,7)===key);
-  m.initial=prior?Number(prior.balance||0):(index===0?null:carried);
+  m.initial=prior?Number(prior.balance||0):(inside.length?Number(inside[0].balance||0):(index===0?null:carried));
   if(inside.length){m.final=Number(inside.at(-1).balance||0);m.hasBalance=true}
   else {const prev=keys.slice(0,index).reverse().map(k=>monthly.get(k)).find(x=>x.hasBalance);m.final=prev?prev.final:(m.initial||0)}
   carried=m.final;

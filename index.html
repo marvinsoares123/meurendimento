@@ -153,6 +153,19 @@ input:focus,select:focus{border-color:#8ab4ff!important;box-shadow:0 0 0 3px #75
 .monthly-table .negative{color:#ff8995!important}
 .monthly-table .no-data{color:#aab7cd!important}
 
+
+/* Histórico: leitura rápida do resultado de cada período */
+.history-yield-cell{min-width:170px!important;text-align:left!important;white-space:normal!important}
+.history-yield-value{display:block;font-size:13px;font-weight:850;font-variant-numeric:tabular-nums}
+.yield-status{display:inline-flex;align-items:center;margin-top:5px;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.1px}
+.yield-positive{color:#55d69a!important}
+.yield-status.yield-positive{background:#123b2d;border:1px solid #246b4c}
+.yield-zero{color:#edc778!important}
+.yield-status.yield-zero{background:#382f19;border:1px solid #66552b}
+.yield-negative{color:#ff8995!important}
+.yield-status.yield-negative{background:#3a2029;border:1px solid #70404c}
+.history-yield-detail{display:block;margin-top:5px;color:#9aa8bf;font-size:10px;line-height:1.4}
+
 </style>
 </head>
 <body><main class="wrap">
@@ -236,7 +249,7 @@ function businessDays(a,b){let start=new Date(a+'T12:00:00'),end=new Date(b+'T12
 }
 function renderHistory(){
  const body=$('history');body.replaceChildren();const list=[...records].reverse();
- list.forEach(r=>{const tr=document.createElement('tr');const date=document.createElement('td');const dateText=document.createElement('div');dateText.textContent=new Date(r.date+'T12:00:00').toLocaleDateString('pt-BR');const typeText=document.createElement('small');typeText.textContent=r.dayType||dateType(r.date);typeText.style.display='block';typeText.style.marginTop='4px';typeText.style.fontSize='10px';typeText.style.color=isBusinessDate(r.date)?'#91a79e':(dateType(r.date)==='Feriado'?'#edc778':'#8abaff');date.append(dateText,typeText);const bal=document.createElement('td');bal.textContent=money(r.balance);const y=document.createElement('td');y.textContent=money(r.periodYield)+' ('+(r.businessDays||0)+' dias úteis no intervalo · '+dateType(r.date)+')';y.className=r.periodYield>0?'green':r.periodYield<0?'red':'muted';const actions=document.createElement('td');const wrap=document.createElement('div');wrap.className='record-actions';const edit=document.createElement('button');edit.className='btn secondary small';edit.textContent='Editar';edit.onclick=()=>{ $('date').value=r.date;$('amount').value=String(r.balance.toFixed(2)).replace('.',',');$('flowType').value=r.flowType;$('flowAmount').value=String(r.flowAmount||0).replace('.',',');$('amount').focus();window.scrollTo({top:0,behavior:'smooth'})};const del=document.createElement('button');del.className='btn danger small';del.textContent='Excluir';del.onclick=()=>{if(confirm('Excluir o registro de '+date.textContent+'?')){records=records.filter(x=>x.date!==r.date);calculate()}};wrap.append(edit,del);actions.append(wrap);tr.append(date,bal,y,actions);body.append(tr)});
+ list.forEach(r=>{const tr=document.createElement('tr');const date=document.createElement('td');const dateText=document.createElement('div');dateText.textContent=new Date(r.date+'T12:00:00').toLocaleDateString('pt-BR');const typeText=document.createElement('small');typeText.textContent=r.dayType||dateType(r.date);typeText.style.display='block';typeText.style.marginTop='4px';typeText.style.fontSize='10px';typeText.style.color=isBusinessDate(r.date)?'#91a79e':(dateType(r.date)==='Feriado'?'#edc778':'#8abaff');date.append(dateText,typeText);const bal=document.createElement('td');bal.textContent=money(r.balance);const y=document.createElement('td');y.className='history-yield-cell';const yieldValue=document.createElement('strong');yieldValue.className='history-yield-value '+(r.periodYield>0?'yield-positive':r.periodYield<0?'yield-negative':'yield-zero');yieldValue.textContent=(r.periodYield>0?'+':'')+money(r.periodYield);const yieldStatus=document.createElement('span');yieldStatus.className='yield-status '+(r.periodYield>0?'yield-positive':r.periodYield<0?'yield-negative':'yield-zero');yieldStatus.textContent=r.periodYield>0?'Rendeu':r.periodYield<0?'Variação negativa':'Sem rendimento';const yieldDetail=document.createElement('small');yieldDetail.className='history-yield-detail';yieldDetail.textContent=(r.businessDays||0)+' dias úteis no intervalo · '+dateType(r.date);y.append(yieldValue,yieldStatus,yieldDetail);const actions=document.createElement('td');const wrap=document.createElement('div');wrap.className='record-actions';const edit=document.createElement('button');edit.className='btn secondary small';edit.textContent='Editar';edit.onclick=()=>{ $('date').value=r.date;$('amount').value=String(r.balance.toFixed(2)).replace('.',',');$('flowType').value=r.flowType;$('flowAmount').value=String(r.flowAmount||0).replace('.',',');$('amount').focus();window.scrollTo({top:0,behavior:'smooth'})};const del=document.createElement('button');del.className='btn danger small';del.textContent='Excluir';del.onclick=()=>{if(confirm('Excluir o registro de '+date.textContent+'?')){records=records.filter(x=>x.date!==r.date);calculate()}};wrap.append(edit,del);actions.append(wrap);tr.append(date,bal,y,actions);body.append(tr)});
  $('empty').classList.toggle('hidden',records.length>0);
 }
 function renderChart(){
